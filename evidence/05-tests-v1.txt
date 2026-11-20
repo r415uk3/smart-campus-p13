@@ -1,0 +1,13 @@
+
+ RUN  v2.1.8 /home/claude/sc
+
+ ✓ src/booking.test.js (38 tests) 16ms
+ ✓ src/explain/explain.test.js (16 tests) 229ms
+ ✓ src/timeline.test.js (5 tests) 3ms
+ ✓ src/refactor-safety.test.js (1 test) 156ms
+
+ Test Files  4 passed (4)
+      Tests  60 passed (60)
+   Start at  11:22:38
+   Duration  1.47s (transform 114ms, setup 0ms, collect 158ms, tests 404ms, environment 1ms, prepare 276ms)
+
