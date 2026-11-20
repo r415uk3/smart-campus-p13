@@ -85,3 +85,22 @@ button {
 @media (prefers-reduced-motion: no-preference) {
   .slot--candidate { transition: left .2s, width .2s; }
 }
+
+/* Practice #11 – explanation feature: visually separate from the confirmed status */
+.explain { margin-top: 1rem; }
+.explain .secondary {
+  background: transparent; color: inherit; border: 1.5px solid currentColor;
+  padding: .55rem 1rem; border-radius: .5rem; font: inherit; cursor: pointer;
+}
+.explain .secondary:disabled { opacity: .6; cursor: progress; }
+.explain__panel {
+  margin-top: .75rem; padding: .75rem 1rem; border-radius: .5rem;
+  border: 1.5px dashed #8a8f98; background: rgba(138, 143, 152, .08);
+}
+.explain__label { margin: 0 0 .35rem; font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.explain__panel[data-source="fallback"] .explain__label { color: #8a5a00; }
+.explain__text { margin: 0; font-style: italic; }
+.explain__note { margin: .5rem 0 0; font-size: .8rem; color: var(--muted); }
+@media (prefers-color-scheme: dark) {
+  .explain__panel[data-source="fallback"] .explain__label { color: #e0b050; }
+}

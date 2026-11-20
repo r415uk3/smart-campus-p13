@@ -36,6 +36,15 @@ export function explainBooking(input, fmt = _fmt) {
   }
 }
 
+/**
+ * availabilityResult(input) → { isAvailable, reasonCode } – the deterministic decision in the
+ * shape the Practice #11 explanation contract expects. reasonCode is 'available' or a violation type.
+ */
+export function availabilityResult(input) {
+  const v = violation(input);
+  return { isAvailable: v === null, reasonCode: v ? v.type : 'available' };
+}
+
 // AC5: user-facing label
 export function availabilityLabel(input) {
   return canBook(input) ? 'Available' : 'Unavailable';

@@ -1,0 +1,13 @@
+
+> smart-campus-room-availability@1.0.0 build
+> vite build
+
+vite v5.4.11 building for production...
+transforming...
+✓ 7 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                 2.08 kB │ gzip: 0.90 kB
+dist/assets/index-a7W4f8FB.css  3.91 kB │ gzip: 1.48 kB
+dist/assets/index-DHgmbF7a.js   3.16 kB │ gzip: 1.48 kB
+✓ built in 117ms

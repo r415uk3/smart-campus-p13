@@ -41,6 +41,15 @@
     </form>
 
     <output id="result" class="result" aria-live="polite"></output>
+
+    <section class="explain" id="explain-box" hidden>
+      <button type="button" id="explain-btn" class="secondary">Explain availability</button>
+      <div class="explain__panel" id="explain-panel" hidden aria-live="polite">
+        <p class="explain__label" id="explain-label"></p>
+        <p class="explain__text" id="explain-text"></p>
+        <p class="explain__note">The status above is the booking decision. This text only explains it and does not confirm or change a booking.</p>
+      </div>
+    </section>
   </main>
   <script type="module" src="/src/main.js"></script>
 </body>

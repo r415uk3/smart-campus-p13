@@ -1,5 +1,7 @@
 import './style.css';
-import { explainBooking, toMinutes } from './booking.js';
+import { explainBooking, toMinutes, availabilityResult } from './booking.js';
+import { requestExplanation } from './explain/client.js';
+import { buildExplainRequest } from './explain/contract.js';
 import { endOfDay, barRange } from './timeline.js';
 
 // Fixed demo data (AC5: never modified by checks)
@@ -8,6 +10,20 @@ const BOOKINGS = Object.freeze([Object.freeze({ start: 600, end: 660 })]);
 
 const $ = (id) => document.getElementById(id);
 const form = $('form'), result = $('result'), candidate = $('candidate');
+const ROOM_LABEL = 'Room 404';
+let lastDecision = null; // structured result of the latest check (input to the explanation feature)
+
+const SOURCE_LABEL = {
+  mock: 'Generated explanation · mock adapter (no AI model, demo mode)',
+  model: 'AI-generated explanation (may be imperfect)',
+  fallback: 'Standard explanation (AI explanation unavailable)',
+};
+
+function resetExplanation() {
+  $('explain-panel').hidden = true;
+  $('explain-text').textContent = '';
+  $('explain-label').textContent = '';
+}
 
 function fmt(m) {
   return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
@@ -25,14 +41,20 @@ form.addEventListener('submit', (e) => {
   $('end-err').textContent = Number.isNaN(end) ? 'Enter an end time.' : '';
   $('start').toggleAttribute('aria-invalid', Number.isNaN(start));
   $('end').toggleAttribute('aria-invalid', Number.isNaN(end));
+  resetExplanation();
   if (Number.isNaN(start) || Number.isNaN(end)) {
+    lastDecision = null;
+    $('explain-box').hidden = true;
     result.className = 'result';
     result.textContent = '';
     candidate.hidden = true;
     return;
   }
 
-  const why = explainBooking({ start, end: endAdj, now: NOW, blocked, bookings: BOOKINGS }, fmt);
+  const input = { start, end: endAdj, now: NOW, blocked, bookings: BOOKINGS };
+  const why = explainBooking(input, fmt);
+  lastDecision = buildExplainRequest({ roomLabel: ROOM_LABEL, start: fmt(start), end: fmt(endAdj), ...availabilityResult(input) });
+  $('explain-box').hidden = false;
   const ok = why === null;
   result.className = `result ${ok ? 'is-free' : 'is-busy'}`;
   result.innerHTML = `<strong>${ok ? 'Available' : 'Unavailable'}</strong>
@@ -47,6 +69,20 @@ form.addEventListener('submit', (e) => {
   } else candidate.hidden = true;
 
   $('track').classList.toggle('is-blocked', blocked);
+});
+
+$('explain-btn').addEventListener('click', async () => {
+  if (!lastDecision) return;
+  const btn = $('explain-btn');
+  btn.disabled = true;
+  btn.textContent = 'Explaining…';
+  const { text, source } = await requestExplanation(lastDecision);
+  $('explain-label').textContent = SOURCE_LABEL[source];
+  $('explain-text').textContent = text; // textContent: model output is never rendered as HTML
+  $('explain-panel').dataset.source = source;
+  $('explain-panel').hidden = false;
+  btn.disabled = false;
+  btn.textContent = 'Explain availability';
 });
 
 form.requestSubmit();
