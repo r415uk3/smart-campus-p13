@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Room 404 availability – Smart Campus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <main class="sign">
+    <header class="sign__head">
+      <p class="room">Room 404</p>
+      <h1>Check a booking time</h1>
+      <p class="meta">Today, current time 09:00. Bookings up to 2 hours.</p>
+    </header>
+
+    <section class="day" aria-label="Today’s schedule">
+      <div class="track" id="track">
+        <div class="slot slot--booked" style="--from:600;--to:660"><span>Booked</span></div>
+        <div class="slot slot--candidate" id="candidate" hidden></div>
+        <div class="now" style="--at:540" aria-hidden="true"></div>
+      </div>
+      <div class="ticks" aria-hidden="true"><span>08:00</span><span>12:00</span><span>16:00</span><span>20:00</span><span>24:00</span></div>
+    </section>
+
+    <form id="form" novalidate>
+      <div class="fields">
+        <label>Start
+          <input type="time" id="start" value="11:00" step="300" aria-describedby="start-err" />
+          <span class="err" id="start-err" role="alert"></span>
+        </label>
+        <label>End
+          <input type="time" id="end" value="12:00" step="300" aria-describedby="end-err" />
+          <span class="err" id="end-err" role="alert"></span>
+        </label>
+      </div>
+      <label class="toggle"><input type="checkbox" id="blocked" /> Room is blocked (maintenance)</label>
+      <button type="submit">Check availability</button>
+    </form>
+
+    <output id="result" class="result" aria-live="polite"></output>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
