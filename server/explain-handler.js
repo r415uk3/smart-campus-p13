@@ -1,6 +1,9 @@
 // Practice #11 – POST /api/explain. Validates input, calls the adapter with a timeout,
 // validates the output and falls back to a deterministic explanation on any failure.
-import { MAX_BODY_BYTES, validateExplainRequest, validateExplanation, fallbackExplanation } from '../src/explain/contract.js';
+import { MAX_BODY_BYTES, validateHttpRequest, buildExplainRequest, validateExplanation, fallbackExplanation } from '../src/explain/contract.js';
+import { availabilityResult, toMinutes } from '../src/booking.js';
+import { endOfDay } from '../src/timeline.js';
+import { ROOM_LABEL, NOW, BOOKINGS } from '../src/data.js';
 
 export const TIMEOUT_MS = 4000;
 
@@ -10,9 +13,13 @@ export async function handleExplain(rawBody, { adapter, timeoutMs = TIMEOUT_MS }
   if (Buffer.byteLength(rawBody) > MAX_BODY_BYTES) return { status: 413, body: { error: 'Request too large.' } };
   let parsed;
   try { parsed = JSON.parse(rawBody); } catch { return { status: 400, body: { error: 'Malformed JSON.' } }; }
-  const v = validateExplainRequest(parsed);
+  const v = validateHttpRequest(parsed);
   if (!v.ok) return { status: 400, body: { error: v.error } };
-  const req = v.value;
+  // The deterministic checker – not the client, not the LLM – decides availability.
+  const start = toMinutes(v.value.start);
+  const end = endOfDay(toMinutes(v.value.end), start);
+  const decision = availabilityResult({ start, end, now: NOW, blocked: v.value.blocked, bookings: BOOKINGS });
+  const req = buildExplainRequest({ roomLabel: ROOM_LABEL, start: v.value.start, end: v.value.end, ...decision });
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);

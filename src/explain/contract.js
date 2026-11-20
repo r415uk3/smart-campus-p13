@@ -6,24 +6,27 @@ export const REASON_CODES = Object.freeze(['available', 'order', 'past', 'range'
 export const MAX_BODY_BYTES = 2048;
 export const MAX_EXPLANATION = 280;
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$|^24:00$/;
-const ROOM = /^[A-Za-z0-9 -]{1,40}$/;
 
 /** Builds the request from the deterministic result (the page calls this). */
 export function buildExplainRequest({ roomLabel, start, end, isAvailable, reasonCode }) {
   return { roomLabel, start, end, isAvailable, reasonCode };
 }
 
-/** validateExplainRequest(body) → { ok: true, value } | { ok: false, error } (AC3). */
-export function validateExplainRequest(body) {
+/**
+ * validateHttpRequest(body) → { ok: true, value: { start, end, blocked } } | { ok: false, error } (AC3).
+ * Fix for review finding H1/H2: the browser sends only what the user chose. The decision
+ * (isAvailable, reasonCode) and the room label are produced on the server by the deterministic
+ * checker, so a client can neither forge the decision nor put free text into the prompt.
+ */
+export function validateHttpRequest(body) {
   if (body === null || typeof body !== 'object' || Array.isArray(body)) return { ok: false, error: 'Request must be a JSON object.' };
-  const { roomLabel, start, end, isAvailable, reasonCode } = body;
-  if (typeof roomLabel !== 'string' || !ROOM.test(roomLabel.trim())) return { ok: false, error: 'Invalid room label.' };
+  const extra = Object.keys(body).filter((k) => !['start', 'end', 'blocked'].includes(k));
+  if (extra.length) return { ok: false, error: `Unexpected field: ${extra[0]}.` };
+  const { start, end, blocked } = body;
   if (typeof start !== 'string' || !TIME.test(start)) return { ok: false, error: 'Invalid start time.' };
   if (typeof end !== 'string' || !TIME.test(end)) return { ok: false, error: 'Invalid end time.' };
-  if (typeof isAvailable !== 'boolean') return { ok: false, error: 'isAvailable must be a boolean.' };
-  if (!REASON_CODES.includes(reasonCode)) return { ok: false, error: 'Unknown reason code.' };
-  if (isAvailable !== (reasonCode === 'available')) return { ok: false, error: 'isAvailable and reasonCode disagree.' };
-  return { ok: true, value: { roomLabel: roomLabel.trim(), start, end, isAvailable, reasonCode } };
+  if (typeof blocked !== 'boolean') return { ok: false, error: 'blocked must be a boolean.' };
+  return { ok: true, value: { start, end, blocked } };
 }
 
 const REASON_TEXT = {

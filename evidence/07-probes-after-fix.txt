@@ -1,0 +1,8 @@
+## H1 after fix: forged decision
+{"error":"Unexpected field: isAvailable."}
+## H1 after fix: honest request for the same slot
+{"explanation":"Room 404 is not available from 10:30 to 11:30. The reason is that the time overlaps an existing booking.","source":"mock"}
+## H2 after fix: roomLabel injection
+{"error":"Unexpected field: roomLabel."}
+## H4 after fix: same race script
+{"status": "Available", "panel_visible": false, "explanation": ""}

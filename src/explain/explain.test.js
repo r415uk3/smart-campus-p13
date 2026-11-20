@@ -1,7 +1,7 @@
 // Practice #11 Task 05 – explanation feature: normal and failure cases (E01–E16).
 import { describe, test, expect } from 'vitest';
 import { canBook, availabilityResult } from '../booking.js';
-import { buildExplainRequest, validateExplainRequest, validateExplanation, fallbackExplanation } from './contract.js';
+import { buildExplainRequest, validateHttpRequest, validateExplanation, fallbackExplanation } from './contract.js';
 import { requestExplanation } from './client.js';
 import { handleExplain } from '../../server/explain-handler.js';
 import { createMockAdapter, createAnthropicAdapter } from '../../server/llm-adapter.js';
@@ -11,10 +11,12 @@ const BOOKINGS = Object.freeze([Object.freeze({ start: 600, end: 660 })]);
 const fmt = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
 const decide = (start, end, blocked = false) => {
   const input = { start, end, now: NOW, blocked, bookings: BOOKINGS };
-  return buildExplainRequest({ roomLabel: 'Room 404', start: fmt(start), end: fmt(end), ...availabilityResult(input) });
+  return { ...buildExplainRequest({ roomLabel: 'Room 404', start: fmt(start), end: fmt(end), ...availabilityResult(input) }), blocked };
 };
 const mock = createMockAdapter({ delayMs: 0 });
-const call = (req, opts = {}) => handleExplain(JSON.stringify(req), { adapter: mock, ...opts });
+// HTTP body after the Task 07 fix: only what the user chose; the server recomputes the decision.
+const body = (req) => ({ start: req.start, end: req.end, blocked: req.blocked });
+const call = (req, opts = {}) => handleExplain(JSON.stringify(body(req)), { adapter: mock, ...opts });
 
 describe('Normal cases: the explanation agrees with the deterministic result', () => {
   const cases = [
@@ -42,18 +44,20 @@ describe('Input validation (AC3)', () => {
     expect((await handleExplain('', { adapter: mock })).status).toBe(400);
   });
   test('E07 overly long body is rejected with 413', async () => {
-    const req = { ...decide(660, 720), padding: 'x'.repeat(3000) };
-    expect((await call(req)).status).toBe(413);
+    const raw = JSON.stringify({ ...body(decide(660, 720)), padding: 'x'.repeat(3000) });
+    expect((await handleExplain(raw, { adapter: mock })).status).toBe(413);
   });
   test('E08 malformed JSON and malformed fields are rejected with 400', async () => {
     expect((await handleExplain('{"roomLabel":', { adapter: mock })).status).toBe(400);
-    expect((await call({ ...decide(660, 720), start: '25:99' })).status).toBe(400);
-    expect((await call({ ...decide(660, 720), isAvailable: 'yes' })).status).toBe(400);
-    expect((await call({ ...decide(660, 720), reasonCode: 'vip' })).status).toBe(400);
-    expect((await call({ ...decide(660, 720), roomLabel: '<script>alert(1)</script>' })).status).toBe(400);
+    const post = (b) => handleExplain(JSON.stringify(b), { adapter: mock });
+    expect((await post({ start: '25:99', end: '12:00', blocked: false })).status).toBe(400);
+    expect((await post({ start: '11:00', end: '12:00', blocked: 'yes' })).status).toBe(400);
+    expect((await post({ start: '11:00', end: '12:00' })).status).toBe(400);
+    expect((await post({ start: '11:00', end: '12:00', blocked: false, roomLabel: '<script>alert(1)</script>' })).status).toBe(400);
+    expect((await post([1, 2])).status).toBe(400);
   });
-  test('E09 isAvailable and reasonCode must agree', () => {
-    expect(validateExplainRequest({ ...decide(630, 690), isAvailable: true }).ok).toBe(false);
+  test('E09 decision fields from the client are not accepted (replaced in Task 07: the server decides)', () => {
+    expect(validateHttpRequest({ ...body(decide(630, 690)), isAvailable: true, reasonCode: 'available' }).ok).toBe(false);
   });
 });
 

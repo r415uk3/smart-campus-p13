@@ -1,0 +1,102 @@
+[
+ {
+  "case": "U01-available",
+  "mode": "mock",
+  "width": 1280,
+  "status": "Available",
+  "status_unchanged": true,
+  "label": "GENERATED EXPLANATION \u00b7 MOCK ADAPTER (NO AI MODEL, DEMO MODE)",
+  "text": "Room 404 is available from 11:00 to 12:00. The checker found that the request satisfies every booking rule.",
+  "latency_ms": 217
+ },
+ {
+  "case": "U02-overlap",
+  "mode": "mock",
+  "width": 1280,
+  "status": "Unavailable",
+  "status_unchanged": true,
+  "label": "GENERATED EXPLANATION \u00b7 MOCK ADAPTER (NO AI MODEL, DEMO MODE)",
+  "text": "Room 404 is not available from 10:30 to 11:30. The reason is that the time overlaps an existing booking.",
+  "latency_ms": 228
+ },
+ {
+  "case": "U03-blocked",
+  "mode": "mock",
+  "width": 1280,
+  "status": "Unavailable",
+  "status_unchanged": true,
+  "label": "GENERATED EXPLANATION \u00b7 MOCK ADAPTER (NO AI MODEL, DEMO MODE)",
+  "text": "Room 404 is not available from 11:00 to 12:00. The reason is that the room is blocked for maintenance.",
+  "latency_ms": 229
+ },
+ {
+  "case": "U04-invalid-order",
+  "mode": "mock",
+  "width": 1280,
+  "status": "Unavailable",
+  "status_unchanged": true,
+  "label": "GENERATED EXPLANATION \u00b7 MOCK ADAPTER (NO AI MODEL, DEMO MODE)",
+  "text": "Room 404 is not available from 12:00 to 11:00. The reason is that end time is not later than start time.",
+  "latency_ms": 216
+ },
+ {
+  "case": "U05-past",
+  "mode": "mock",
+  "width": 1280,
+  "status": "Unavailable",
+  "status_unchanged": true,
+  "label": "GENERATED EXPLANATION \u00b7 MOCK ADAPTER (NO AI MODEL, DEMO MODE)",
+  "text": "Room 404 is not available from 08:00 to 08:30. The reason is that start time is not after the current time.",
+  "latency_ms": 220
+ },
+ {
+  "case": "U06-overlap-mobile",
+  "mode": "mock",
+  "width": 375,
+  "status": "Unavailable",
+  "status_unchanged": true,
+  "label": "GENERATED EXPLANATION \u00b7 MOCK ADAPTER (NO AI MODEL, DEMO MODE)",
+  "text": "Room 404 is not available from 10:30 to 11:30. The reason is that the time overlaps an existing booking.",
+  "latency_ms": 299
+ },
+ {
+  "case": "U-mock-error",
+  "mode": "mock-error",
+  "width": 1280,
+  "status": "Unavailable",
+  "status_unchanged": true,
+  "label": "STANDARD EXPLANATION (AI EXPLANATION UNAVAILABLE)",
+  "text": "Room 404 is not available from 10:30 to 11:30 because the time overlaps an existing booking.",
+  "latency_ms": 88
+ },
+ {
+  "case": "U-mock-slow",
+  "mode": "mock-slow",
+  "width": 1280,
+  "status": "Unavailable",
+  "status_unchanged": true,
+  "label": "STANDARD EXPLANATION (AI EXPLANATION UNAVAILABLE)",
+  "text": "Room 404 is not available from 10:30 to 11:30 because the time overlaps an existing booking.",
+  "latency_ms": 4396
+ },
+ {
+  "case": "U-mock-invalid",
+  "mode": "mock-invalid",
+  "width": 1280,
+  "status": "Unavailable",
+  "status_unchanged": true,
+  "label": "STANDARD EXPLANATION (AI EXPLANATION UNAVAILABLE)",
+  "text": "Room 404 is not available from 10:30 to 11:30 because the time overlaps an existing booking.",
+  "latency_ms": 232
+ },
+ {
+  "case": "U-static-no-server",
+  "mode": "static-no-server",
+  "width": 1280,
+  "status": "Available",
+  "status_unchanged": true,
+  "label": "STANDARD EXPLANATION (AI EXPLANATION UNAVAILABLE)",
+  "text": "Room 404 is available from 11:00 to 12:00 because the request meets every booking rule.",
+  "latency_ms": 64
+ }
+]

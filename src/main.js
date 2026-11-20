@@ -1,16 +1,13 @@
 import './style.css';
 import { explainBooking, toMinutes, availabilityResult } from './booking.js';
-import { requestExplanation } from './explain/client.js';
+import { requestExplanation, createLatestGuard } from './explain/client.js';
+import { ROOM_LABEL, NOW, BOOKINGS } from './data.js';
 import { buildExplainRequest } from './explain/contract.js';
 import { endOfDay, barRange } from './timeline.js';
 
-// Fixed demo data (AC5: never modified by checks)
-const NOW = 540; // 09:00
-const BOOKINGS = Object.freeze([Object.freeze({ start: 600, end: 660 })]);
-
 const $ = (id) => document.getElementById(id);
 const form = $('form'), result = $('result'), candidate = $('candidate');
-const ROOM_LABEL = 'Room 404';
+const latest = createLatestGuard(); // H4: ignore replies for an outdated check
 let lastDecision = null; // structured result of the latest check (input to the explanation feature)
 
 const SOURCE_LABEL = {
@@ -20,6 +17,9 @@ const SOURCE_LABEL = {
 };
 
 function resetExplanation() {
+  latest.next();
+  $('explain-btn').disabled = false;
+  $('explain-btn').textContent = 'Explain availability';
   $('explain-panel').hidden = true;
   $('explain-text').textContent = '';
   $('explain-label').textContent = '';
@@ -53,7 +53,7 @@ form.addEventListener('submit', (e) => {
 
   const input = { start, end: endAdj, now: NOW, blocked, bookings: BOOKINGS };
   const why = explainBooking(input, fmt);
-  lastDecision = buildExplainRequest({ roomLabel: ROOM_LABEL, start: fmt(start), end: fmt(endAdj), ...availabilityResult(input) });
+  lastDecision = { ...buildExplainRequest({ roomLabel: ROOM_LABEL, start: fmt(start), end: fmt(endAdj), ...availabilityResult(input) }), blocked };
   $('explain-box').hidden = false;
   const ok = why === null;
   result.className = `result ${ok ? 'is-free' : 'is-busy'}`;
@@ -76,7 +76,9 @@ $('explain-btn').addEventListener('click', async () => {
   const btn = $('explain-btn');
   btn.disabled = true;
   btn.textContent = 'Explaining…';
+  const token = latest.next();
   const { text, source } = await requestExplanation(lastDecision);
+  if (!latest.isCurrent(token)) return; // the user re-checked while we waited: drop the stale reply
   $('explain-label').textContent = SOURCE_LABEL[source];
   $('explain-text').textContent = text; // textContent: model output is never rendered as HTML
   $('explain-panel').dataset.source = source;

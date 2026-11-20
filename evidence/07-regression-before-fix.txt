@@ -1,0 +1,14 @@
+   × R1 (finding H1/H2): the server decides with the deterministic checker, not the client > R1b 10:30–11:30 is explained as NOT available because the server checks the booking itself 8ms
+   × R1 (finding H1/H2): the server decides with the deterministic checker, not the client > R1c a client-supplied roomLabel never reaches the prompt 3ms
+   × R1 (finding H1/H2): the server decides with the deterministic checker, not the client > R1d the blocked flag is still honoured 0ms
+   × R2 (finding H4): a reply for an outdated check is ignored > R2a only the latest check is current 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/explain/regression.test.js > R1 (finding H1/H2): the server decides with the deterministic checker, not the client > R1b 10:30–11:30 is explained as NOT available because the server checks the booking itself
+AssertionError: expected 400 to be 200 // Object.is equality
+ FAIL  src/explain/regression.test.js > R1 (finding H1/H2): the server decides with the deterministic checker, not the client > R1c a client-supplied roomLabel never reaches the prompt
+TypeError: .toMatch() expects to receive a string, but got undefined
+ FAIL  src/explain/regression.test.js > R1 (finding H1/H2): the server decides with the deterministic checker, not the client > R1d the blocked flag is still honoured
+TypeError: .toMatch() expects to receive a string, but got undefined
+ FAIL  src/explain/regression.test.js > R2 (finding H4): a reply for an outdated check is ignored > R2a only the latest check is current
+TypeError: createLatestGuard is not a function
+      Tests  4 failed | 1 passed (5)
