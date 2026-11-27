@@ -25,4 +25,8 @@ function explainApi() {
   };
 }
 
-export default defineConfig({ plugins: [explainApi()] });
+// Two pages: the Practice #11 checker (index.html) and the Practice #12 contract checker (p12.html)
+export default defineConfig({
+  plugins: [explainApi()],
+  build: { rollupOptions: { input: { main: 'index.html', p12: 'p12.html' } } },
+});

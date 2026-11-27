@@ -1,0 +1,20 @@
+$ grep -rn "innerHTML\|insertAdjacentHTML\|eval(\|new Function" src server *.html
+src/main.js:60:  result.innerHTML = `<strong>${ok ? 'Available' : 'Unavailable'}</strong>
+src/p12/ui.js:2:// Output is written with textContent only (no innerHTML) so input can never become markup.
+
+$ grep -rniE "api[_-]?key|secret|token|password" src server *.html vite.config.js
+src/explain/client.js:12:  return { next: () => ++current, isCurrent: (token) => token === current };
+src/explain/explain.test.js:75:    const res = await call(decide(660, 720), { adapter: createAnthropicAdapter({ apiKey: undefined }) });
+src/explain/explain.test.js:97:    const res = await call(decide(660, 720), { adapter: createAnthropicAdapter({ apiKey: 'test-key', fetchImpl }) });
+src/explain/explain.test.js:99:    expect(sent.init.headers['x-api-key']).toBe('test-key');
+src/main.js:79:  const token = latest.next();
+src/main.js:81:  if (!latest.isCurrent(token)) return; // the user re-checked while we waited: drop the stale reply
+server/llm-adapter.js:30:export function createAnthropicAdapter({ apiKey, model = 'claude-haiku-5-5', fetchImpl = fetch } = {}) {
+server/llm-adapter.js:34:      if (!apiKey) throw new Error('no_api_key');
+server/llm-adapter.js:38:        headers: { 'content-type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
+server/llm-adapter.js:40:          model, max_tokens: 150, temperature: 0,
+server/llm-adapter.js:56:  if (mode === 'anthropic') return createAnthropicAdapter({ apiKey: env.ANTHROPIC_API_KEY, model: env.LLM_MODEL });
+
+$ cat .gitignore
+node_modules
+dist

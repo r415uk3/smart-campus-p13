@@ -1,0 +1,18 @@
+$ npm run build
+
+> smart-campus-room-availability@1.0.0 build
+> vite build
+
+vite v5.4.11 building for production...
+transforming...
+✓ 17 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/p12.html                          2.16 kB │ gzip: 1.00 kB
+dist/index.html                        2.69 kB │ gzip: 1.07 kB
+dist/assets/p12-CN5v7WAJ.css           1.06 kB │ gzip: 0.52 kB
+dist/assets/availability-BR0462Kp.css  4.68 kB │ gzip: 1.71 kB
+dist/assets/availability-BdHdriV8.js   1.16 kB │ gzip: 0.61 kB
+dist/assets/p12-Dy8rNwSt.js            3.34 kB │ gzip: 1.53 kB
+dist/assets/main-BWR9tX5w.js           5.29 kB │ gzip: 2.32 kB
+✓ built in 212ms

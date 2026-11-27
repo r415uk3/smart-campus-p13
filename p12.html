@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Room availability checker (Practice #12, code-based) – Smart Campus</title>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <main class="sign">
+    <header class="sign__head">
+      <p class="tag">Practice #12 · code-based track</p>
+      <p class="room" id="room-label">Room 204</p>
+      <h1>Check room availability</h1>
+      <p class="meta">Choose a future start time and a duration (1–120 minutes). Checking never changes bookings.</p>
+    </header>
+
+    <form id="form" novalidate>
+      <div class="fields">
+        <label>Start date and time
+          <input type="datetime-local" id="start" value="2027-03-01T12:00" aria-describedby="start-err" />
+          <span class="err" id="start-err" role="alert"></span>
+        </label>
+        <label>Duration (minutes)
+          <input type="number" id="duration" value="60" min="1" max="120" step="1" inputmode="numeric" aria-describedby="duration-err" />
+          <span class="err" id="duration-err" role="alert"></span>
+        </label>
+      </div>
+      <label class="toggle"><input type="checkbox" id="blocked" /> Room is blocked</label>
+      <button type="submit">Check availability</button>
+    </form>
+
+    <output id="result" class="result" aria-live="polite"></output>
+
+    <section class="bookings" aria-labelledby="bk-title">
+      <h2 id="bk-title">Existing bookings (fictional, read-only)</h2>
+      <div class="scroll"><table id="bookings"><thead><tr><th>ID</th><th>Start</th><th>End</th></tr></thead><tbody></tbody></table></div>
+      <p class="meta small" id="integrity"></p>
+    </section>
+  </main>
+  <script type="module" src="/src/p12/ui.js"></script>
+</body>
+</html>

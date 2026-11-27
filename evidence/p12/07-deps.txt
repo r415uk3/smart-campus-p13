@@ -1,0 +1,5 @@
+$ npm ls --all --depth=0
+smart-campus-room-availability@1.0.0 /home/claude/p11/smart-campus-p11
++-- vite@5.4.11
+`-- vitest@2.1.8
+

@@ -1,0 +1,72 @@
+[
+ {
+  "id": "T1",
+  "input": "2027-03-01T12:00 / 60 min / blocked=False",
+  "expected": "Available (OK)",
+  "observed": "Available (OK) – The room is free for the selected interval.",
+  "passed": true
+ },
+ {
+  "id": "T2",
+  "input": "2027-03-01T10:30 / 60 min / blocked=False",
+  "expected": "Unavailable (OVERLAP)",
+  "observed": "Unavailable (OVERLAP) – Overlaps booking B-1 (10:00–11:00).",
+  "passed": true
+ },
+ {
+  "id": "T3",
+  "input": "2027-03-01T12:00 / 60 min / blocked=True",
+  "expected": "Unavailable (ROOM_BLOCKED)",
+  "observed": "Unavailable (ROOM_BLOCKED) – This room is blocked and cannot be booked.",
+  "passed": true
+ },
+ {
+  "id": "T4",
+  "input": "2027-03-01T12:00 / 0 min / blocked=False",
+  "expected": "Check your input (INVALID_DURATION)",
+  "observed": "Check your input (INVALID_DURATION) – Duration must be a whole number from 1 to 120 minutes.",
+  "passed": true
+ },
+ {
+  "id": "T5",
+  "input": "2027-03-01T12:00 / 121 min / blocked=False",
+  "expected": "Check your input (INVALID_DURATION)",
+  "observed": "Check your input (INVALID_DURATION) – Duration must be a whole number from 1 to 120 minutes.",
+  "passed": true
+ },
+ {
+  "id": "T6",
+  "input": "2026-11-01T12:00 / 60 min / blocked=False",
+  "expected": "Check your input (START_IN_PAST)",
+  "observed": "Check your input (START_IN_PAST) – Start time must be in the future.",
+  "passed": true
+ },
+ {
+  "id": "T7",
+  "input": "2027-03-01T11:00 / 60 min / blocked=False",
+  "expected": "Available (OK)",
+  "observed": "Available (OK) – The room is free for the selected interval.",
+  "passed": true
+ },
+ {
+  "id": "T2-mobile",
+  "input": "2027-03-01T10:30 / 60 min / blocked=False",
+  "expected": "Unavailable (OVERLAP)",
+  "observed": "Unavailable (OVERLAP) – Overlaps booking B-1 (10:00–11:00).",
+  "passed": true
+ },
+ {
+  "id": "T8",
+  "input": "after T1–T7 + T2-mobile",
+  "expected": "bookings unchanged",
+  "observed": "table identical=True, integrity flag=true",
+  "passed": true
+ },
+ {
+  "id": "SEC-XSS",
+  "input": "start = <img onerror=...> (field forced to text)",
+  "expected": "INVALID_INPUT, no markup, no script",
+  "observed": "INVALID_INPUT, script fired=False, img elements=0",
+  "passed": true
+ }
+]
