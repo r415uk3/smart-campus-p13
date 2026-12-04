@@ -1,0 +1,98 @@
+[
+ {
+  "duration": "0",
+  "viewport": "desktop",
+  "reason": "INVALID_DURATION",
+  "message": "Duration must be a whole number from 1 to 120 minutes.",
+  "field_error": "Duration must be a whole number from 1 to 120 minutes.",
+  "integrity": "Bookings unchanged since page load ✓"
+ },
+ {
+  "duration": "120",
+  "viewport": "desktop",
+  "reason": "OK",
+  "message": "The room is free for the selected interval.",
+  "field_error": "",
+  "integrity": "Bookings unchanged since page load ✓"
+ },
+ {
+  "duration": "121",
+  "viewport": "desktop",
+  "reason": "INVALID_DURATION",
+  "message": "Duration must be a whole number from 1 to 120 minutes.",
+  "field_error": "Duration must be a whole number from 1 to 120 minutes.",
+  "integrity": "Bookings unchanged since page load ✓"
+ },
+ {
+  "duration": "1.5",
+  "viewport": "desktop",
+  "reason": "INVALID_DURATION",
+  "message": "Duration must be a whole number from 1 to 120 minutes.",
+  "field_error": "Duration must be a whole number from 1 to 120 minutes.",
+  "integrity": "Bookings unchanged since page load ✓"
+ },
+ {
+  "duration": "-5",
+  "viewport": "desktop",
+  "reason": "INVALID_DURATION",
+  "message": "Duration must be a whole number from 1 to 120 minutes.",
+  "field_error": "Duration must be a whole number from 1 to 120 minutes.",
+  "integrity": "Bookings unchanged since page load ✓"
+ },
+ {
+  "duration": "999",
+  "viewport": "desktop",
+  "reason": "INVALID_DURATION",
+  "message": "Duration must be a whole number from 1 to 120 minutes.",
+  "field_error": "Duration must be a whole number from 1 to 120 minutes.",
+  "integrity": "Bookings unchanged since page load ✓"
+ },
+ {
+  "duration": "0",
+  "viewport": "-mobile",
+  "reason": "INVALID_DURATION",
+  "message": "Duration must be a whole number from 1 to 120 minutes.",
+  "field_error": "Duration must be a whole number from 1 to 120 minutes.",
+  "integrity": "Bookings unchanged since page load ✓"
+ },
+ {
+  "duration": "120",
+  "viewport": "-mobile",
+  "reason": "OK",
+  "message": "The room is free for the selected interval.",
+  "field_error": "",
+  "integrity": "Bookings unchanged since page load ✓"
+ },
+ {
+  "duration": "121",
+  "viewport": "-mobile",
+  "reason": "INVALID_DURATION",
+  "message": "Duration must be a whole number from 1 to 120 minutes.",
+  "field_error": "Duration must be a whole number from 1 to 120 minutes.",
+  "integrity": "Bookings unchanged since page load ✓"
+ },
+ {
+  "duration": "1.5",
+  "viewport": "-mobile",
+  "reason": "INVALID_DURATION",
+  "message": "Duration must be a whole number from 1 to 120 minutes.",
+  "field_error": "Duration must be a whole number from 1 to 120 minutes.",
+  "integrity": "Bookings unchanged since page load ✓"
+ },
+ {
+  "duration": "-5",
+  "viewport": "-mobile",
+  "reason": "INVALID_DURATION",
+  "message": "Duration must be a whole number from 1 to 120 minutes.",
+  "field_error": "Duration must be a whole number from 1 to 120 minutes.",
+  "integrity": "Bookings unchanged since page load ✓"
+ },
+ {
+  "duration": "999",
+  "viewport": "-mobile",
+  "reason": "INVALID_DURATION",
+  "message": "Duration must be a whole number from 1 to 120 minutes.",
+  "field_error": "Duration must be a whole number from 1 to 120 minutes.",
+  "integrity": "Bookings unchanged since page load ✓"
+ }
+]

@@ -1,0 +1,17 @@
+$ npx vitest run
+
+ RUN  v2.1.8 /home/claude/src13/smart-campus-p12
+
+ ✓ src/booking.test.js (38 tests) 8ms
+ ✓ src/explain/explain.test.js (16 tests) 182ms
+ ✓ src/p12/contract.test.js (23 tests) 5ms
+ ✓ src/p12/duration-feedback.test.js (9 tests) 6ms
+ ✓ src/explain/regression.test.js (5 tests) 7ms
+ ✓ src/timeline.test.js (5 tests) 2ms
+ ✓ src/refactor-safety.test.js (1 test) 120ms
+
+ Test Files  7 passed (7)
+      Tests  97 passed (97)
+   Start at  14:54:08
+   Duration  1.48s (transform 78ms, setup 0ms, collect 146ms, tests 331ms, environment 1ms, prepare 297ms)
+
