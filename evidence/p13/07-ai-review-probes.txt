@@ -1,0 +1,14 @@
+$ node /tmp/probe.mjs   # read-only probes for the AI review (Task 07)
+"121"                      INVALID_DURATION  | 121 minutes is too long. The maximum booking is 120 minutes – enter 120 or fewer. | appsmith same msg: true
+"121<script>alert(1)</script>" INVALID_DURATION  | Duration must be a whole number from 1 to 120 minutes. | appsmith same msg: true
+"<img src=x onerror=alert(1)>" INVALID_DURATION  | Duration must be a whole number from 1 to 120 minutes. | appsmith same msg: true
+"1e21"                     INVALID_DURATION  | 1e+21 minutes is too long. The maximum booking is 120 minutes – enter 120 or fewer. | appsmith same msg: true
+"1e3"                      INVALID_DURATION  | 1000 minutes is too long. The maximum booking is 120 minutes – enter 120 or fewer. | appsmith same msg: true
+"0x79"                     INVALID_DURATION  | 121 minutes is too long. The maximum booking is 120 minutes – enter 120 or fewer. | appsmith same msg: true
+"0x3c"                     OK                | The room is free for the selected interval. | appsmith same msg: true
+"120.0"                    OK                | The room is free for the selected interval. | appsmith same msg: true
+"121.0"                    INVALID_DURATION  | 121 minutes is too long. The maximum booking is 120 minutes – enter 120 or fewer. | appsmith same msg: true
+" 121 "                    INVALID_DURATION  | 121 minutes is too long. The maximum booking is 120 minutes – enter 120 or fewer. | appsmith same msg: true
+"9007199254740993"         INVALID_DURATION  | 9007199254740992 minutes is too long. The maximum booking is 120 minutes – enter 120 or fewer. | appsmith same msg: true
+121                        INVALID_DURATION  | 121 minutes is too long. The maximum booking is 120 minutes – enter 120 or fewer. | appsmith same msg: true
+100k checks of 121: 23.2 ms
