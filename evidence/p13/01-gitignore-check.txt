@@ -1,0 +1,6 @@
+$ git check-ignore -v .env .env.local node_modules dist debug.log
+.gitignore:7:.env	.env
+.gitignore:8:.env.*	.env.local
+.gitignore:2:node_modules/	node_modules
+.gitignore:3:dist/	dist
+.gitignore:14:*.log	debug.log

@@ -1,2 +1,25 @@
-node_modules
-dist
+# dependencies and build output
+node_modules/
+dist/
+coverage/
+
+# secrets and local environment (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# logs and tool caches
+*.log
+npm-debug.log*
+.vite/
+.vitest/
+playwright-report/
+test-results/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
