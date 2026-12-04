@@ -1,0 +1,19 @@
+$ npx vitest run --reporter=verbose src/p12/duration-feedback.test.js
+
+ RUN  v2.1.8 /home/claude/src13/smart-campus-p12
+
+ ✓ src/p12/duration-feedback.test.js > Issue #2 – duration boundary 0 / 120 / 121 > R1 0 minutes → INVALID_DURATION with the generic message
+ ✓ src/p12/duration-feedback.test.js > Issue #2 – duration boundary 0 / 120 / 121 > R2 120 minutes → available (upper bound is inclusive)
+ ✓ src/p12/duration-feedback.test.js > Issue #2 – duration boundary 0 / 120 / 121 > R3 121 minutes → INVALID_DURATION, message says it is too long and names the limit
+ ✓ src/p12/duration-feedback.test.js > Issue #2 – duration boundary 0 / 120 / 121 > R4 the 121 message repeats the entered value (e.g. 180, " 121 ")
+ ✓ src/p12/duration-feedback.test.js > Issue #2 – duration boundary 0 / 120 / 121 > R5 other invalid durations keep the generic message
+ ✓ src/p12/duration-feedback.test.js > Issue #2 – decisions around the change are unchanged > R6 overlap with B-1 is still OVERLAP
+ ✓ src/p12/duration-feedback.test.js > Issue #2 – decisions around the change are unchanged > R7 blocked room is still ROOM_BLOCKED; a 121-minute request on a blocked room is still a duration error
+ ✓ src/p12/duration-feedback.test.js > Issue #2 – decisions around the change are unchanged > R8 adjacent intervals are allowed: 11:00–12:00 after B-1, 11:30–13:00 before B-2
+ ✓ src/p12/duration-feedback.test.js > Issue #2 – decisions around the change are unchanged > R9 bookings are unchanged after all checks (AC5)
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  14:54:10
+   Duration  220ms (transform 38ms, setup 0ms, collect 38ms, tests 6ms, environment 0ms, prepare 51ms)
+
