@@ -9,7 +9,9 @@ export const MESSAGES = Object.freeze({
   [REASON.OK]: () => 'The room is free for the selected interval.',
   [REASON.INVALID_INPUT]: () => 'Please choose a valid start date and time.',
   [REASON.START_IN_PAST]: () => 'Start time must be in the future.',
-  [REASON.INVALID_DURATION]: () => 'Duration must be a whole number from 1 to 120 minutes.',
+  [REASON.INVALID_DURATION]: (v) => (v && v.requested
+    ? `${v.requested} minutes is too long. The maximum booking is ${v.limit} minutes – enter ${v.limit} or fewer.`
+    : 'Duration must be a whole number from 1 to 120 minutes.'),
   [REASON.ROOM_BLOCKED]: () => 'This room is blocked and cannot be booked.',
   [REASON.OVERLAP]: (b) => `Overlaps booking ${b.id} (${hhmm(b.start)}–${hhmm(b.end)}).`,
 });
@@ -21,7 +23,7 @@ export const MESSAGES = Object.freeze({
  */
 export function checkRequest({ startValue, durationRaw, blocked, bookings, now = new Date() }) {
   const v = validateRequest({ startValue, durationRaw, now });
-  if (!v.ok) return { available: false, reason: v.reason, message: MESSAGES[v.reason](), field: v.field };
+  if (!v.ok) return { available: false, reason: v.reason, message: MESSAGES[v.reason](v), field: v.field };
   const d = decide({ start: v.start, durationMin: v.durationMin, blocked: Boolean(blocked), bookings });
   return { available: d.available, reason: d.reason, message: MESSAGES[d.reason](d.booking) };
 }

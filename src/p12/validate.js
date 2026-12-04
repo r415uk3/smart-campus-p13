@@ -30,6 +30,10 @@ export function validateRequest({ startValue, durationRaw, now }) {
   if (start.getTime() <= now.getTime()) return { ok: false, reason: REASON.START_IN_PAST, field: 'start' };
   const raw = typeof durationRaw === 'string' ? durationRaw.trim() : durationRaw;
   const d = raw === '' || raw === null || raw === undefined ? NaN : Number(raw);
+  if (Number.isInteger(d) && d > MAX_DURATION) {
+    // Same decision and reason as before (AC2); `requested`/`limit` only let the message say what is wrong (#1).
+    return { ok: false, reason: REASON.INVALID_DURATION, field: 'duration', requested: d, limit: MAX_DURATION };
+  }
   if (!Number.isInteger(d) || d <= 0 || d > MAX_DURATION) {
     return { ok: false, reason: REASON.INVALID_DURATION, field: 'duration' };
   }

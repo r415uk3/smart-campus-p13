@@ -13,6 +13,8 @@ export default {
     if (start <= now)
       return { available: false, reason: "START_IN_PAST", message: "Start time must be in the future." };
     const d = Number(durationRaw);
+    if (durationRaw !== "" && Number.isInteger(d) && d > this.MAX_MIN)
+      return { available: false, reason: "INVALID_DURATION", message: `${d} minutes is too long. The maximum booking is ${this.MAX_MIN} minutes – enter ${this.MAX_MIN} or fewer.` };
     if (durationRaw === "" || !Number.isInteger(d) || d <= 0 || d > this.MAX_MIN)
       return { available: false, reason: "INVALID_DURATION", message: "Duration must be a whole number from 1 to 120 minutes." };
     if (blocked)
